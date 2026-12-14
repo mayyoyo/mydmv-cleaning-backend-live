@@ -5083,44 +5083,36 @@ app.put(
 // HEALTH CHECK
 // ============================================================
 
+
 app.get(
     "/api/health",
-    (req, res) => {
+    async (req, res) => {
+        const databaseConnected =
+            await testDatabaseConnection();
 
-        res.json({
+        const healthy = databaseConnected;
 
-            success:
-                true,
-
-            status:
-                "OK",
-
-            service:
-                "My DMV Cleaning Services LLC",
-
-            database:
-                "Supabase PostgreSQL",
-
-            stripeConfigured:
-                Boolean(
-                    process.env.STRIPE_SECRET_KEY
-                ),
-
-            emailConfigured:
-                Boolean(
-                    process.env.RESEND_API_KEY
-                ),
-
-            webhookConfigured:
-                Boolean(
-                    process.env.STRIPE_WEBHOOK_SECRET
-                ),
-
-            time:
-                new Date().toISOString()
+        res.status(healthy ? 200 : 503).json({
+            success: healthy,
+            status: healthy ? "OK" : "DEGRADED",
+            service: "My DMV Cleaning Services LLC",
+            database: databaseConnected
+                ? "connected"
+                : "disconnected",
+            stripeConfigured: Boolean(
+                process.env.STRIPE_SECRET_KEY
+            ),
+            emailConfigured: Boolean(
+                process.env.RESEND_API_KEY
+            ),
+            webhookConfigured: Boolean(
+                process.env.STRIPE_WEBHOOK_SECRET
+            ),
+            time: new Date().toISOString()
         });
     }
 );
+
 
 // ============================================================
 // TEST API
