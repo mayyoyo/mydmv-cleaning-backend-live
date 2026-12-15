@@ -1,279 +1,430 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
 
-<meta charset="UTF-8">
+```
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta
+    name="description"
+    content="Admin Login | My DMV Cleaning Services LLC"
+>
 
-<title>
-Admin Login | My DMV Cleaning Services
-</title>
+<title>Admin Login | My DMV Cleaning Services LLC</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
 
-<link rel="stylesheet" href="../css/admin-login.css">
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
 
+<link
+    rel="stylesheet"
+    href="../css/style.css"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/admin-login.css"
+>
+```
 
 </head>
 
-
 <body>
 
+<div class="admin-login-page">
+
+```
+<!-- ================= HEADER ================= -->
+
+<header class="admin-header">
+
+    <a
+        href="../index.html"
+        class="admin-logo"
+    >
+
+        <span class="admin-logo-mark">
+            M
+        </span>
+
+        <span class="admin-logo-text">
+
+            <strong>
+                My DMV
+            </strong>
+
+            <small>
+                Cleaning Services LLC
+            </small>
+
+        </span>
+
+    </a>
+
+</header>
 
 
-<div class="login-wrapper">
+<!-- ================= LOGIN AREA ================= -->
+
+<main class="admin-login-main">
+
+    <div class="admin-login-container">
 
 
-<div class="login-box">
+        <!-- LOGIN INTRO -->
+
+        <div class="admin-login-intro">
+
+            <span class="section-label">
+                ADMINISTRATION
+            </span>
+
+            <h1>
+                Welcome back.
+            </h1>
+
+            <p>
+                Sign in to manage bookings, contracts,
+                invoices and customer messages.
+            </p>
+
+        </div>
 
 
-<h2>
-🧼 Admin Login
-</h2>
+        <!-- LOGIN BOX -->
+
+        <div class="login-box">
+
+            <div class="login-box-header">
+
+                <div class="login-icon">
+                    🧼
+                </div>
+
+                <div>
+
+                    <h2>
+                        Admin Login
+                    </h2>
+
+                    <p>
+                        Enter your administrator credentials.
+                    </p>
+
+                </div>
+
+            </div>
 
 
+            <form
+                id="loginForm"
+                class="login-form"
+            >
 
-<form id="loginForm">
+                <div class="form-field">
 
+                    <label for="username">
+                        Username
+                    </label>
 
-<input
+                    <input
+                        id="username"
+                        type="text"
+                        placeholder="Enter username"
+                        autocomplete="username"
+                        required
+                    >
 
-id="username"
-
-placeholder="Username"
-
-autocomplete="username"
-
-required
-
->
-
-
-
-
-<input
-
-id="password"
-
-type="password"
-
-placeholder="Password"
-
-autocomplete="current-password"
-
-required
-
->
+                </div>
 
 
+                <div class="form-field">
 
-<button type="submit">
+                    <label for="password">
+                        Password
+                    </label>
 
-Login
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
 
-</button>
-
-
-
-</form>
-
-
-
-<p id="msg"></p>
+                </div>
 
 
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+
+                    <span>
+                        Login to Dashboard
+                    </span>
+
+                    <span class="login-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <div
+                id="msg"
+                class="login-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+
+            <div class="login-security">
+
+                <span>
+                    🔒
+                </span>
+
+                <p>
+                    Secure administrator access
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BACK HOME -->
+
+        <a
+            href="../index.html"
+            class="back-home"
+        >
+            ← Back to My DMV Cleaning Services
+        </a>
+
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="admin-footer">
+
+    <p>
+        © 2026 My DMV Cleaning Services LLC.
+        All rights reserved.
+    </p>
+
+</footer>
+```
 
 </div>
 
-
-</div>
-
-
-
-
+<!-- ================= LOGIN SCRIPT ================= -->
 
 <script>
 
-
 const API =
-
-window.location.hostname === "localhost"
-
-?
-
-"http://localhost:5000"
-
-:
-
-"https://mydmv-cleaning-backend-live.onrender.com";
+    (
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+    )
+        ? "http://127.0.0.1:5000"
+        : "https://mydmv-cleaning-backend-live.onrender.com";
 
 
+const loginForm =
+    document.getElementById("loginForm");
 
-
-
-document
-
-.getElementById("loginForm")
-
-.addEventListener(
-
-"submit",
-
-async(e)=>{
-
-
-e.preventDefault();
-
-
-
-
-const username =
-
-document
-
-.getElementById("username")
-
-.value.trim();
-
-
-
-const password =
-
-document
-
-.getElementById("password")
-
-.value.trim();
-
-
+const loginButton =
+    document.getElementById("loginButton");
 
 const msg =
-
-document.getElementById("msg");
-
+    document.getElementById("msg");
 
 
+loginForm.addEventListener(
+    "submit",
+    async (e) => {
 
-msg.innerHTML =
-"Logging in...";
+        e.preventDefault();
+
+        const username =
+            document
+                .getElementById("username")
+                .value
+                .trim();
+
+        const password =
+            document
+                .getElementById("password")
+                .value
+                .trim();
 
 
+        if (!username || !password) {
 
-try{
+            msg.textContent =
+                "Please enter your username and password.";
+
+            msg.className =
+                "login-message error";
+
+            return;
+        }
 
 
-const res =
+        loginButton.disabled = true;
 
-await fetch(
+        loginButton.classList.add("loading");
 
-`${API}/api/admin/login`,
 
-{
+        loginButton.querySelector(
+            "span:first-child"
+        ).textContent =
+            "Signing in...";
 
-method:"POST",
 
-headers:{
+        msg.textContent = "";
 
-"Content-Type":
+        msg.className =
+            "login-message";
 
-"application/json"
 
-},
+        try {
 
-body:JSON.stringify({
+            const res =
+                await fetch(
+                    `${API}/api/admin/login`,
+                    {
+                        method: "POST",
 
-username,
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
 
-password
+                        body:
+                            JSON.stringify({
+                                username,
+                                password
+                            })
+                    }
+                );
 
-})
 
-}
+            const data =
+                await res.json();
 
+
+            console.log(
+                "ADMIN LOGIN RESPONSE:",
+                data
+            );
+
+
+            if (data.success) {
+
+                localStorage.setItem(
+                    "adminToken",
+                    data.token
+                );
+
+
+                msg.textContent =
+                    "✓ Login successful. Opening dashboard...";
+
+                msg.className =
+                    "login-message success";
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    },
+                    700
+                );
+
+
+            } else {
+
+                msg.textContent =
+                    data.error ||
+                    "Invalid username or password.";
+
+                msg.className =
+                    "login-message error";
+
+
+                loginButton.disabled = false;
+
+                loginButton.classList.remove(
+                    "loading"
+                );
+
+
+                loginButton.querySelector(
+                    "span:first-child"
+                ).textContent =
+                    "Login to Dashboard";
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                "ADMIN LOGIN ERROR:",
+                error
+            );
+
+
+            msg.textContent =
+                "Server connection failed. Please try again.";
+
+            msg.className =
+                "login-message error";
+
+
+            loginButton.disabled = false;
+
+            loginButton.classList.remove(
+                "loading"
+            );
+
+
+            loginButton.querySelector(
+                "span:first-child"
+            ).textContent =
+                "Login to Dashboard";
+        }
+
+    }
 );
-
-
-
-const data =
-await res.json();
-
-
-
-
-
-if(
-
-data.success
-
-){
-
-
-localStorage.setItem(
-
-"adminToken",
-
-data.token
-
-);
-
-
-
-msg.innerHTML =
-"✅ Login successful";
-
-
-
-setTimeout(()=>{
-
-
-window.location.href =
-"dashboard.html";
-
-
-},700);
-
-
-
-}
-
-else{
-
-
-msg.innerHTML =
-"❌ Invalid login";
-
-
-}
-
-
-
-}
-
-catch(error){
-
-
-console.log(error);
-
-
-msg.innerHTML =
-"❌ Server connection failed";
-
-
-}
-
-
-
-}
-
-
-);
-
-
 
 </script>
-
-
 
 </body>
 
